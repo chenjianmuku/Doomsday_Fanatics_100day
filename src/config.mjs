@@ -1,4 +1,4 @@
-﻿// V1.3 first-playable defaults. See V1.3_实现说明.md.
+﻿// V1.3 first-playable defaults. See Doomsday_Fanatics_100day.md.
 export const CFG = Object.freeze({
   moveSpeed:100, hungerMax:100, hungerStart:80, hungerDrain:0.25, hungerSlow:0.9,
   regenAmount:1, spawnInterval:3, caveInterval:4, mineSeconds:1.5,
