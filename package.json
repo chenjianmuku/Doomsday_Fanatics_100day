@@ -1,0 +1,24 @@
+{
+  "name": "doomsday-fanatics-scratch",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Native Scratch 3 survival game generator and runtime tests",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node tests/v13-runtime.cjs",
+    "test:structure": "node tests/structure.cjs",
+    "test:browser": "node tests/v13-browser.cjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "events": "3.3.0",
+    "jszip": "3.10.2",
+    "playwright-core": "1.63.0",
+    "scratch-audio": "2.0.268",
+    "scratch-render": "2.2.84",
+    "scratch-storage": "6.2.1",
+    "scratch-vm": "5.0.300"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "runtime": "real Scratch VM",
+  "tests": 43,
+  "passed": 43,
+  "results": [
+    {
+      "name": "初始状态、配置及对象池",
+      "passed": true
+    },
+    {
+      "name": "目标1和49普通结局不升级",
+      "passed": true
+    },
+    {
+      "name": "目标50和100先升级再进BOSS",
+      "passed": true
+    },
+    {
+      "name": "固定三选一和乘算成长",
+      "passed": true
+    },
+    {
+      "name": "血月概率边界及独立抽取",
+      "passed": true
+    },
+    {
+      "name": "血月随机值等于阈值触发",
+      "passed": true
+    },
+    {
+      "name": "第10天白天不保证血月",
+      "passed": true
+    },
+    {
+      "name": "血月快照翻倍不累乘且天亮恢复矿洞敌人",
+      "passed": true
+    },
+    {
+      "name": "血月防御翻倍",
+      "passed": true
+    },
+    {
+      "name": "屋外白天不刷，矿洞白天刷，火把抑制",
+      "passed": true
+    },
+    {
+      "name": "暂停主循环不推进任何世界时间",
+      "passed": true
+    },
+    {
+      "name": "致命伤优先于夜末和药品",
+      "passed": true
+    },
+    {
+      "name": "护甲减伤10分别9/4/2",
+      "passed": true
+    },
+    {
+      "name": "盾牌数量、无消耗、5秒冷却与免伤",
+      "passed": true
+    },
+    {
+      "name": "家门同一步致命伤免疫与正常转场",
+      "passed": true
+    },
+    {
+      "name": "室内回血不受饥饿与消化影响",
+      "passed": true
+    },
+    {
+      "name": "回血各档位和高倍率批量回复",
+      "passed": true
+    },
+    {
+      "name": "满血用药满饱食不消耗",
+      "passed": true
+    },
+    {
+      "name": "单次近战去重与跨场景隔离",
+      "passed": true
+    },
+    {
+      "name": "枪每轮10弹0.2秒伤害锁定10",
+      "passed": true
+    },
+    {
+      "name": "枪弹不足整轮拒绝不启动冷却",
+      "passed": true
+    },
+    {
+      "name": "枪弹线段命中两个不同目标且忽略防御",
+      "passed": true
+    },
+    {
+      "name": "投射物跨场景不命中且离镜头不删除",
+      "passed": true
+    },
+    {
+      "name": "跨场景敌人不攻击与资源不拾取",
+      "passed": true
+    },
+    {
+      "name": "工厂搜索仍提供稳定铁",
+      "passed": true
+    },
+    {
+      "name": "矿洞进出保留屋外返回位置",
+      "passed": true
+    },
+    {
+      "name": "矿石需镐子且每1.5秒仅收一次",
+      "passed": true
+    },
+    {
+      "name": "火把消耗一支并按有效时间生效",
+      "passed": true
+    },
+    {
+      "name": "进阶配方与枪解锁材料",
+      "passed": true
+    },
+    {
+      "name": "炼制一次扣料一次出货",
+      "passed": true
+    },
+    {
+      "name": "宝箱同日仅一次，护甲保留最强",
+      "passed": true
+    },
+    {
+      "name": "死亡一次掉落坐标与场景绑定",
+      "passed": true
+    },
+    {
+      "name": "天亮只清屋外普通怪，保留矿洞与BOSS",
+      "passed": true
+    },
+    {
+      "name": "BOSS红圈有1秒预警且可闪避",
+      "passed": true
+    },
+    {
+      "name": "BOSS提前击杀立即胜利",
+      "passed": true
+    },
+    {
+      "name": "BOSS第10完整日胜利",
+      "passed": true
+    },
+    {
+      "name": "BOSS与玩家同一步死亡优先失败",
+      "passed": true
+    },
+    {
+      "name": "BOSS场景不能进入安全屋",
+      "passed": true
+    },
+    {
+      "name": "重开清新系统、事件及BOSS",
+      "passed": true
+    },
+    {
+      "name": "十日真实有效计时流程（测试无敌）",
+      "passed": true
+    },
+    {
+      "name": "跨场景资源包满额保留待投放事件",
+      "passed": true
+    },
+    {
+      "name": "背包页显示食物与珍贵矿物",
+      "passed": true
+    },
+    {
+      "name": "BOSS十个日末与九次成长不重复",
+      "passed": true
+    }
+  ]
+}

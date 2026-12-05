@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "targets": 48,
+  "blocks": 4803,
+  "costumes": 838,
+  "sounds": 11,
+  "projectJsonBytes": 1050819,
+  "sb3Bytes": 572005,
+  "checks": [
+    "all graph references and parents",
+    "variables and lists resolved",
+    "custom procedures resolved",
+    "all asset md5 hashes",
+    "native Scratch 3 with no extensions"
+  ]
+}

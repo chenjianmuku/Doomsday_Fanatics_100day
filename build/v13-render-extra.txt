@@ -1,0 +1,40 @@
+﻿// Scene backgrounds are original sprites; object pools remain shared and scene-tagged.
+const zoneBG=target('矿洞神庙战场',28);
+let cave=rect(0,0,480,360,'#171b26')+rect(23,63,434,243,'#35313c',18)+text('地下矿洞',240,84,14,'#d5c69b','text-anchor="middle"');
+for(let i=0;i<45;i++)cave+=circle(35+(i*97)%410,90+(i*43)%200,3+i%7,'#514952');
+cave+=text('铁',85,110,11)+text('铁',185,110,11)+text('煤',295,110,11)+text('煤',395,110,11)+text('黄金',145,205,11)+text('钻石',335,205,11)+text('出口 E',240,292,11,'#e6cc91','text-anchor="middle"');
+zoneBG.costume('矿洞',svg(480,360,cave),480,360);
+let temple=rect(0,0,480,360,'#222422')+rect(25,62,430,245,'#676044',6);
+for(let x of [60,115,365,420])temple+=rect(x-12,75,24,187,'#99916e',5)+rect(x-18,75,36,13,'#c1b386');
+temple+=text('遗迹神庙 · 每日宝箱',240,86,14,'#fff0bc','text-anchor="middle"')+text('出口 E',240,292,11,'#fff0bc','text-anchor="middle"');
+zoneBG.costume('神庙',svg(480,360,temple),480,360);
+let arena=rect(0,0,480,360,'#291d22')+rect(24,62,432,246,'#514040',12)+rect(35,73,410,223,'none',8,'stroke="#8b5d53" stroke-width="4"');
+for(let i=0;i<12;i++)arena+=line(35+i*36,75,35+i*36,294,'#664846');
+arena+=text('最终战场 · 无出口',240,88,14,'#ffd1a4','text-anchor="middle"');
+zoneBG.costume('战场',svg(480,360,arena),480,360);
+zoneBG.on('刷新画面',[IF(and(worldVisible(),gt(V('zone'),0)),[SHOW(),GO(0,0),COST(V('zone'))],[HIDE()])]);
+for(let i=1;i<=6;i++){
+ const ore=target('矿石'+i,65);const colors=['#abb2ac','#abb2ac','#303038','#303038','#dfb951','#63d4d9'];
+ ore.costume('矿脉',svg(35,30,'<path d="M2 24L8 7L23 2L33 19L27 28Z" fill="'+colors[i-1]+'" stroke="#d3d8bd" stroke-width="1"/>'+line(10,7,16,22,'#fff',2)),35,30);
+ ore.on('刷新画面',[IF(and(worldVisible(),eq(V('zone'),1),gt(L('mineStock',i),0)),[SHOW(),GO(L('mineX',i),L('mineY',i))],[HIDE()])]);
+}
+const torchVisual=target('矿洞火把',68);torchVisual.costume('火把',svg(35,45,rect(15,20,6,24,'#8b593a',2)+'<path d="M18 0Q40 25 18 30Q0 23 18 0Z" fill="#ffa944"/>'+circle(18,19,7,'#ffe39b')),35,45);
+torchVisual.on('刷新画面',[IF(and(worldVisible(),eq(V('zone'),1),gt(V('torchUntil'),V('time'))),[SHOW(),GO(0,0)],[HIDE()])]);
+const box=target('神庙宝箱',70);
+box.costume('关闭',svg(42,33,rect(2,7,38,24,'#bd9349',4)+rect(2,6,38,10,'#d8b565',4)+rect(17,12,8,10,'#f5dc8b',2)),42,33);
+box.costume('开启',svg(42,33,rect(2,17,38,14,'#9d7038',3)+rect(2,2,38,9,'#d8b565',3)+rect(6,18,30,5,'#342c24')),42,33);
+box.on('刷新画面',[IF(and(worldVisible(),eq(V('zone'),2)),[SHOW(),GO(0,35),IF(eq(V('chestDay'),V('day')),[COST('开启')],[COST('关闭')])],[HIDE()])]);
+const boss=target('最终BOSS',110);
+for(let h=0;h<=10;h++)boss.costume('血'+h,svg(74,85,rect(14,72,17,10,'#272327',3)+rect(44,72,17,10,'#272327',3)+rect(7,28,60,47,'#703f4b',8)+rect(20,9,37,31,'#a89b7f',7)+rect(24,19,8,6,'#ff6253')+rect(44,19,8,6,'#ff6253')+rect(3,0,68,5,'#25151a')+rect(3,0,h*6.8,5,'#f48a6e')),74,85);
+boss.on('刷新画面',[IF(and(worldVisible(),V('bossStage'),eq(V('zone'),3),gt(L('ehp',35),0)),[SHOW(),GO(L('ex',35),L('ey',35)),COST(join('血',max(0,min(10,E('math','ceiling',mul(div(L('ehp',35),CFG.bossHP),10))))))],[HIDE()])]);
+const warning=target('BOSS蓄力红圈',80);warning.costume('危险范围',svg(134,134,circle(67,67,65,'#ef453f','opacity=".3" stroke="#ff9c60" stroke-width="3"')+text('离开红圈',67,70,12,'#fff0d2','text-anchor="middle"')),134,134);
+warning.on('刷新画面',[IF(and(worldVisible(),V('bossStage'),V('bossWarn'),not(or(eq(V('state'),'胜利'),eq(V('state'),'失败')))),[SHOW(),GO(V('bossTX'),V('bossTY'))],[HIDE()])]);
+for(const [name,value,maximum,offset,color]of [['玩家头顶血条',V('hp'),V('maxhp'),45,'#e57f68'],['玩家宝石条',V('hunger'),CFG.hungerMax,35,'#63c9cc']]){
+ const bar=target(name,175);
+ for(let h=0;h<=20;h++)bar.costume('比例'+h,svg(42,7,rect(0,0,42,7,'#132526',2)+rect(1,1,h*2,5,color,1)),42,7);
+ bar.on('刷新画面',[IF(worldVisible(),[SHOW(),IF(V('sceneIn'),[GO(V('px'),add(V('py'),offset))],[GO(screenX(V('px')),add(screenY(V('py')),offset))]),COST(join('比例',max(0,min(20,round(mul(div(value,maximum),20))))))],[HIDE()])]);
+}
+const furnaceArt=target('家中炼铁炉',70);furnaceArt.costume('炼铁炉',svg(45,50,rect(4,4,37,42,'#6e7373',5)+rect(11,21,23,19,'#31211c',3)+'<path d="M15 39L21 24L24 31L31 22L34 39Z" fill="#ef9b43"/>'),45,50);
+furnaceArt.on('刷新画面',[IF(and(worldVisible(),V('sceneIn'),V('furnace')),[SHOW(),GO(135,-25)],[HIDE()])]);
+const gunArt=target('手持枪',158);gunArt.costume('枪',svg(38,18,rect(5,3,31,7,'#829492',2)+rect(14,9,8,8,'#5b4b3d',2)+rect(0,1,8,13,'#a3b0a6',2)),38,18);gunArt.data.rotationStyle='left-right';
+gunArt.on('刷新画面',[IF(and(outside(),eq(V('weapon'),5)),[SHOW(),GO(add(screenX(V('px')),mul(V('face'),20)),screenY(V('py'))),RAW('motion_pointindirection',{DIRECTION:mul(V('face'),90)})],[HIDE()])]);

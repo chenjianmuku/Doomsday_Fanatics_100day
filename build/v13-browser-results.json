@@ -1,0 +1,79 @@
+{
+  "tests": 18,
+  "passed": 18,
+  "errors": [],
+  "results": [
+    {
+      "name": "原生SB3加载与283克隆预算",
+      "passed": true
+    },
+    {
+      "name": "标题开始与双头顶条",
+      "passed": true
+    },
+    {
+      "name": "实际键盘移动",
+      "passed": true
+    },
+    {
+      "name": "暂停冻结有效时间",
+      "passed": true
+    },
+    {
+      "name": "进阶配方、翻页、镐子火把炉枪与炼制",
+      "passed": true
+    },
+    {
+      "name": "E进入矿洞、T火把、按住E采矿",
+      "passed": true
+    },
+    {
+      "name": "实际有效时间炼制一次出货",
+      "passed": true
+    },
+    {
+      "name": "矿洞返回、神庙宝箱与场景画面",
+      "passed": true
+    },
+    {
+      "name": "旧安全屋进出免伤回血及炉子显示",
+      "passed": true
+    },
+    {
+      "name": "键盘切枪、持续扇形射击与可见弹",
+      "passed": true
+    },
+    {
+      "name": "I切换食物矿物背包",
+      "passed": true
+    },
+    {
+      "name": "35敌人持续开枪5秒压力测试 5.02秒有效推进",
+      "passed": true
+    },
+    {
+      "name": "概率血月真实入夜与扇形泛红",
+      "passed": true
+    },
+    {
+      "name": "每日固定三选一与新生命公式",
+      "passed": true
+    },
+    {
+      "name": "50日后BOSS独立场景、血条、蓄力预警",
+      "passed": true
+    },
+    {
+      "name": "BOSS击败立即胜利",
+      "passed": true
+    },
+    {
+      "name": "重开复位与死亡界面",
+      "passed": true
+    },
+    {
+      "name": "浏览器无脚本异常",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "tests": 18,
+  "passed": 18,
+  "errors": [],
+  "results": [
+    {
+      "name": "完整SB3加载、259个受控克隆、中文标题渲染",
+      "passed": true
+    },
+    {
+      "name": "标题卡片点击和开始确认",
+      "passed": true
+    },
+    {
+      "name": "真实键盘移动",
+      "passed": true
+    },
+    {
+      "name": "暂停冻结与恢复不补算",
+      "passed": true
+    },
+    {
+      "name": "按住E完成工厂搜索",
+      "passed": true
+    },
+    {
+      "name": "大地图远端镜头与白天无丧尸",
+      "passed": true
+    },
+    {
+      "name": "世界上边界角色保持可见",
+      "passed": true
+    },
+    {
+      "name": "E开门进入实际室内并在饥饿不适时回血",
+      "passed": true
+    },
+    {
+      "name": "E出门返回屋外",
+      "passed": true
+    },
+    {
+      "name": "制作面板与盾牌获得",
+      "passed": true
+    },
+    {
+      "name": "举盾与超时冷却",
+      "passed": true
+    },
+    {
+      "name": "夜晚升级和下一天",
+      "passed": true
+    },
+    {
+      "name": "血月红色扇形、地图泛红与重装生成",
+      "passed": true
+    },
+    {
+      "name": "血月暂停与进入室内仍保留视觉效果及安全屋状态",
+      "passed": true
+    },
+    {
+      "name": "第10夜完整通关且清除血月视觉",
+      "passed": true
+    },
+    {
+      "name": "自定义目标非法输入与合法输入",
+      "passed": true
+    },
+    {
+      "name": "实际主循环致命伤优先",
+      "passed": true
+    },
+    {
+      "name": "加载和运行无浏览器脚本错误",
+      "passed": true
+    }
+  ]
+}

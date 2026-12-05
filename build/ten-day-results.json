@@ -1,0 +1,10 @@
+{
+  "mode": "test-only invulnerability; ordinary clocks, spawning, attacks, upgrades and blood moon",
+  "simulatedSeconds": 1200.000000000004,
+  "frames": 12000,
+  "upgrades": 9,
+  "kills": 97,
+  "maxEnemies": 18,
+  "completed": 10,
+  "bloodWins": 1
+}

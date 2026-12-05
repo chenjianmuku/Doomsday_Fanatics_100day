@@ -1,0 +1,18 @@
+﻿const fs=require('fs');let g=fs.readFileSync('src/game.mjs','utf8');
+g=g.replace("const labels={zone:","const labels={bagPage:'背包显示页',zone:");
+g=g.replaceAll("'r','n','t','g'","'r','n','t','g','i'");
+g=g.replace("proc('读取按键',[","proc('读取按键',[");
+g=g.replace("IF(and(e('p'),or(running()", "IF(e('i'),[S('bagPage',sub(1,v('bagPage')))]),\n IF(and(e('p'),or(running()");
+g=g.replace("put('es',3)\n ]),", "IF(gt(v('slot'),0),[put('es',3)])\n ]),");
+g=g.replace("proc('V13界面提示',[", "proc('V13界面提示',[\n IF(v('bagPage'),[S('h3',join('肉',v('meat'),' 胡',v('carrot'),' 薯',v('potato'),' 金',v('gold'),' 钻',v('diamond'),' 盾',v('shield'),' I切背包'))]),");
+g=g.replace("IF(and(running(),gt(v('smeltLeft'),0)),", "IF(and(not(v('bagPage')),running(),gt(v('smeltLeft'),0)),");
+g=g.replace("IF(eq(v('state'),'制作中'),[S('h4',join('配方第'", "IF(and(eq(v('state'),'制作中'),le(v('noticeUntil'),v('time'))),[S('h4',join('配方第'");
+fs.writeFileSync('src/game.mjs',g);
+let r=fs.readFileSync('src/render.mjs','utf8');
+r=r.replace("text('铁',85,110,11)+text('铁',185,110,11)+text('煤',295,110,11)+text('煤',395,110,11)+text('黄金',145,205,11)+text('钻石',335,205,11)","text('铁',85,146,11,'#ddd5bd','text-anchor=\"middle\"')+text('铁',185,146,11,'#ddd5bd','text-anchor=\"middle\"')+text('煤',295,146,11,'#ddd5bd','text-anchor=\"middle\"')+text('煤',395,146,11,'#ddd5bd','text-anchor=\"middle\"')+text('黄金',145,232,11,'#edc965','text-anchor=\"middle\"')+text('钻石',335,232,11,'#77dade','text-anchor=\"middle\"')");
+r=r.replace("text('离开红圈',67,70,12", "text('离开红圈',67,28,12");
+r=r.replace('Z/X/C进食 · H治疗 · 1～5换武器 · 每天选择一种成长','Z/X/C食物 · H药品 · I背包 · 1～5武器 · N制作翻页');
+r=r.replace('10天约20分钟，30天约60分钟，100天最多约220分钟。','10天约20分钟；目标≥50后追加最多10天BOSS。');
+r=r.replace('血月前储备药品，利用击退与短时举盾脱困。','留意每夜血月概率，利用击退与短时举盾脱困。');
+fs.writeFileSync('src/render.mjs',r);
+let lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));lock.version='1.3.0';if(lock.packages?.[''])lock.packages[''].version='1.3.0';fs.writeFileSync('package-lock.json',JSON.stringify(lock,null,2)+'\n');

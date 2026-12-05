@@ -1,0 +1,90 @@
+﻿proc('计算血月',[
+ S('bloodChance',min(50,mul(add(floor(div(sub(v('day'),1),10)),1),10))),
+ S('bloodRoll',rand(1,100)),S('blood',le(v('bloodRoll'),v('bloodChance'))),S('bloodActive',v('blood'))
+]);
+proc('更新敌人血月',[
+ each('i',35,[IF(and(gt(at('es'),0),not(eq(at('et'),4))),[
+ S('r',add(1,v('bloodActive'))),put('ehp',mul(div(at('ehp'),max(1,at('eblood'))),v('r'))),put('emax',mul(div(at('emax'),max(1,at('eblood'))),v('r'))),put('eblood',v('r'))
+ ])])
+]);
+proc('开始炼制',[
+ IF(and(v('furnace'),le(v('smeltLeft'),0),ge(v('iron'),CFG.smeltIron),ge(v('coal'),CFG.smeltCoal)),[
+ C('iron',-CFG.smeltIron),C('coal',-CFG.smeltCoal),S('smeltLeft',CFG.smeltSeconds),S('picked',1),announce('炼制已开始：5秒后钢锭+1。',3)
+ ],[announce('炼制需炉、铁2、煤1，且没有进行中的任务。',3)])
+]);
+proc('切换区域清理',[
+ S('mineProgress',0),S('mineNode',0),S('progress',0),S('search',0),S('swingUntil',0),S('regenProgress',0),
+ IF(v('shieldUp'),[CALL('结束举盾')]),each('a',CFG.projectileSlots,[put('as',0,'a')]),S('inputLocked',1),S('spawnLeft',CFG.caveInterval),S('sound','开门')
+]);
+proc('区域交互',[
+ S('zoneChanged',0),
+ IF(and(not(v('atHome')),not(v('transition')),e('e'),eq(v('zone'),0)),[
+ IF(or(le(dist(v('px'),v('py'),-550,-360),30),le(dist(v('px'),v('py'),-450,220),30)),[
+ S('zoneReturnX',v('px')),S('zoneReturnY',v('py')),
+ IF(le(dist(v('px'),v('py'),-550,-360),30),[S('zone',1),announce('矿洞：按住E采矿，T放火把，底部E离开。',5)],[S('zone',2),announce('神庙：中央宝箱按E，每天可开一次。',5)]),
+ S('px',0),S('py',-75),S('zoneChanged',1),CALL('切换区域清理')
+ ])]),
+ IF(and(not(v('zoneChanged')),e('e'),or(eq(v('zone'),1),eq(v('zone'),2)),le(dist(v('px'),v('py'),0,-100),25)),[
+ S('zone',0),S('px',v('zoneReturnX')),S('py',v('zoneReturnY')),S('zoneChanged',1),CALL('切换区域清理')]),
+ IF(and(eq(v('zone'),1),e('t'),not(v('zoneChanged')),gt(v('torch'),0)),[
+ C('torch',-1),S('torchUntil',add(v('time'),CFG.torchSeconds)),announce('火把点亮矿洞：120秒内停止新刷怪。',4),S('sound','制作')]),
+ IF(and(eq(v('zone'),2),e('e'),not(v('zoneChanged')),le(dist(v('px'),v('py'),0,35),30),not(eq(v('chestDay'),v('day')))),[CALL('打开神庙宝箱')]),
+ IF(and(e('g'),not(v('inputLocked'))),[CALL('开始炼制')])
+]);
+proc('采矿与加工',[
+ IF(gt(v('smeltLeft'),0),[S('smeltLeft',max(0,sub(v('smeltLeft'),v('dt')))),IF(eq(v('smeltLeft'),0),[C('steel',1),announce('炼制完成：钢锭+1。',3),S('sound','制作')])]),
+ S('picked',0),
+ IF(and(eq(v('zone'),1),key('e'),not(v('inputLocked')),not(v('moved')),not(v('actualHit')),not(v('shieldUp')),not(key('space'))),[
+ each('j',6,[IF(and(le(dist(v('px'),v('py'),L('mineX',v('j')),L('mineY',v('j'))),25),gt(L('mineStock',v('j')),0)),[S('picked',v('j'))])])
+ ]),
+ IF(not(eq(v('picked'),v('mineNode'))),[S('mineProgress',0)]),S('mineNode',v('picked')),
+ IF(and(gt(v('mineNode'),0),v('pickaxe')),[C('mineProgress',v('dt')),
+ IF(ge(v('mineProgress'),CFG.mineSeconds),[
+ S('mineProgress',0),R('mineStock',v('mineNode'),sub(L('mineStock',v('mineNode')),1)),
+ IF(le(v('mineNode'),2),[C('iron',1)]),IF(and(ge(v('mineNode'),3),le(v('mineNode'),4)),[C('coal',1)]),IF(eq(v('mineNode'),5),[C('gold',1)]),IF(eq(v('mineNode'),6),[C('diamond',1)]),S('sound','搜索')
+ ])],[S('mineProgress',0)])
+]);
+proc('打开神庙宝箱',[
+ S('chestDay',v('day')),S('r',rand(1,100)),
+ IF(le(v('r'),35),[
+ S('t',rand(1,100)),S('option',1),IF(gt(v('t'),50),[S('option',2)]),IF(gt(v('t'),85),[S('option',3)]),
+ S('armor',max(v('armor'),v('option'))),S('armorRate',0.1),IF(eq(v('armor'),2),[S('armorRate',0.6)]),IF(eq(v('armor'),3),[S('armorRate',0.8)]),
+ announce(join('宝箱护甲：保留最强全套，减伤',mul(v('armorRate'),100),'%。'),5)
+ ],[IF(le(v('r'),65),[C('iron',4),announce('宝箱：铁+4。',4)],[IF(le(v('r'),85),[C('gold',2),announce('宝箱：黄金+2。',4)],[C('diamond',1),announce('宝箱：钻石+1。',4)])])]),S('sound','升级')
+]);
+proc('进入BOSS阶段',[
+ each('i',35,[put('es',0)]),S('enemies',1),S('bossStage',1),S('bossDays',0),C('day',1),S('zone',3),S('atHome',0),S('sceneIn',0),S('transition',0),
+ S('px',0),S('py',-75),S('phase','白天'),S('remaining',60),S('blood',0),S('bloodActive',0),S('bossWarn',0),S('bossNext',add(v('time'),CFG.bossPulseInterval)),
+ C('nextId',1),R('es',35,1),R('eid',35,v('nextId')),R('et',35,4),R('ezone',35,3),R('eblood',35,1),R('ex',35,0),R('ey',35,70),R('ehp',35,CFG.bossHP),R('emax',35,CFG.bossHP),R('eready',35,add(v('time'),2)),R('ehit',35,0),
+ S('invuln',add(v('time'),1)),S('state','进行中'),CALL('切换区域清理'),announce('最终战场：击败BOSS或存活10天！红圈出现后离开。',8)
+]);
+proc('BOSS技能',[
+ IF(and(running(),v('bossStage'),gt(L('ehp',35),0)),[
+ IF(and(not(v('bossWarn')),ge(v('time'),v('bossNext'))),[
+ S('bossWarn',1),S('bossTX',v('px')),S('bossTY',v('py')),S('bossNext',add(v('time'),CFG.bossPulseDelay)),S('sound','血月')
+ ],[
+ IF(and(v('bossWarn'),ge(v('time'),v('bossNext'))),[
+ IF(le(dist(v('px'),v('py'),v('bossTX'),v('bossTY')),CFG.bossPulseRadius),[S('damage',CFG.bossPulseDamage),CALL('玩家承受伤害')]),
+ S('bossWarn',0),S('bossNext',add(v('time'),CFG.bossPulseInterval))
+ ])])
+ ])
+]);
+proc('宣布胜利',[
+ S('state','胜利'),S('blood',0),S('bloodActive',0),S('bossWarn',0),S('sound','胜利'),S('swingUntil',0),S('shieldUp',0)
+]);
+proc('V13界面提示',[
+ IF(and(running(),eq(v('zone'),0),not(v('atHome'))),[
+ IF(le(dist(v('px'),v('py'),-550,-360),35),[S('h4','E进入矿洞 · 有镐才能采矿，T放火把')]),
+ IF(le(dist(v('px'),v('py'),-450,220),35),[S('h4','E进入神庙 · 宝箱每天刷新')])
+ ]),
+ IF(and(running(),eq(v('zone'),1)),[
+ S('h4',join('矿洞 E采矿 T火把 ',max(0,round(sub(v('torchUntil'),v('time')))),'秒 底部E离开')),
+ IF(gt(v('mineNode'),0),[IF(v('pickaxe'),[S('h4',join('采矿 ',round(mul(div(v('mineProgress'),CFG.mineSeconds),100)),'% 余量',L('mineStock',v('mineNode'))))],[S('h4','需要镐子：白天B制作，N翻页，铁3')])])
+ ]),
+ IF(and(running(),eq(v('zone'),2)),[S('h4','中央E开箱 · 每天一次 · 底部E返回'),IF(eq(v('chestDay'),v('day')),[S('h4','宝箱已开启，明天再来 · 底部E离开')])]),
+ IF(and(running(),v('bossStage')),[S('h4',join('BOSS生命',max(0,round(L('ehp',35))),'/',CFG.bossHP,' 红圈蓄力后爆发'))]),
+ IF(and(running(),gt(v('smeltLeft'),0)),[S('h3',join('铁',v('iron'),' 煤',v('coal'),' 钢',v('steel'),' 炼制',E('math','ceiling',v('smeltLeft')),'秒 火把',v('torch'))]),
+ IF(eq(v('state'),'制作中'),[S('h4',join('配方第',v('craftPage'),'/2页 · N翻页 B关闭'))]),
+ IF(and(running(),v('atHome')),[S('h4','家中安全 · 每秒回血1 · G炼制 B制作')]),
+ IF(or(eq(v('state'),'胜利'),eq(v('state'),'失败')),[S('h1',join('完成',v('completed'),'/',v('goal'),'天 BOSS',v('bossDays'),'/10 血月',v('bloodWins')))])
+]);

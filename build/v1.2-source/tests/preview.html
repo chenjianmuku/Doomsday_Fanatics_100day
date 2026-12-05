@@ -1,0 +1,26 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>末日狂徒 · Scratch V1.2</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0b1518;color:#dbe5db;font:14px "Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh}.wrap{width:min(960px,98vw)}header{display:flex;align-items:center;justify-content:space-between;margin:10px 0}h1{font-size:18px;margin:0}button{background:#d9b875;border:0;border-radius:5px;padding:8px 16px;color:#15232a;cursor:pointer}canvas{width:100%;aspect-ratio:4/3;display:block;outline:none}#ask{display:none;padding:12px;background:#243e40}input{padding:8px;width:180px}small{color:#95b2a6}footer{padding:10px 0}</style>
+<div class="wrap"><header><h1>末日狂徒 <small>原生 Scratch 3 项目</small></h1><button id="flag">绿旗 / 重新启动</button></header><canvas id="stage" width="960" height="720" tabindex="0"></canvas><form id="ask"><label id="question"></label> <input id="answer" autocomplete="off"><button>确定</button></form><footer><span id="status">正在载入本地 .sb3…</span></footer></div>
+<script src="/node_modules/scratch-storage/dist/web/scratch-storage.js"></script>
+<script src="/node_modules/scratch-render/dist/web/scratch-render.js"></script>
+<script src="/node_modules/scratch-vm/dist/web/scratch-vm.js"></script>
+<script src="/audio.js"></script>
+<script>
+(async()=>{
+ const canvas=document.querySelector('canvas');
+ window.vm=new VirtualMachine();window.renderer=new ScratchRender(canvas);renderer.resize(960,720);
+ vm.attachRenderer(renderer);vm.attachStorage(new ScratchStorage.ScratchStorage());
+ window.audioEngine=new AudioEngine();vm.attachAudioEngine(audioEngine);
+ const data=await (await fetch('/Doomsday_Fanatics_100day_V1.2.sb3')).arrayBuffer();await vm.loadProject(data);
+ document.querySelector('#flag').onclick=()=>{vm.greenFlag();canvas.focus();};
+ const postMouse=(ev,isDown)=>{const r=canvas.getBoundingClientRect();vm.postIOData('mouse',{x:ev.clientX-r.left,y:ev.clientY-r.top,canvasWidth:r.width,canvasHeight:r.height,isDown});};
+ canvas.addEventListener('mousemove',ev=>postMouse(ev,undefined));canvas.addEventListener('mousedown',ev=>{canvas.focus();audioEngine.audioContext?.resume();postMouse(ev,true);});window.addEventListener('mouseup',ev=>postMouse(ev,false));
+ document.addEventListener('keydown',ev=>{if(ev.target.tagName==='INPUT')return;vm.postIOData('keyboard',{key:ev.key,isDown:true});if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(ev.key))ev.preventDefault();});
+ document.addEventListener('keyup',ev=>vm.postIOData('keyboard',{key:ev.key,isDown:false}));
+ window.addEventListener('blur',()=>vm.postIOData('keyboard',{isDown:false}));
+ vm.runtime.on('QUESTION',q=>{const form=document.querySelector('#ask');form.style.display=q===null?'none':'block';document.querySelector('#question').textContent=q||'';if(q!==null)document.querySelector('#answer').focus();});
+ document.querySelector('#ask').onsubmit=ev=>{ev.preventDefault();vm.runtime.emit('ANSWER',document.querySelector('#answer').value);document.querySelector('#answer').value='';document.querySelector('#ask').style.display='none';canvas.focus();};
+ vm.start();vm.greenFlag();window.ready=true;document.querySelector('#status').textContent='WASD移动 · 空格攻击 · E搜索 · F盾 · B制作 · P暂停 · Z/X/C食物 · H药品';
+})().catch(e=>{window.loadError=e.stack;document.querySelector('#status').textContent=e.message;console.error(e);});
+</script></html>
+

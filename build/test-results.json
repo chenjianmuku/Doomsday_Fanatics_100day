@@ -1,0 +1,163 @@
+{
+  "runtime": "5.0.300",
+  "tests": 39,
+  "passed": 39,
+  "results": [
+    {
+      "name": "初始状态与固定槽位",
+      "passed": true
+    },
+    {
+      "name": "目标1天直接胜利且不升级",
+      "passed": true
+    },
+    {
+      "name": "目标9天不触发第10天惊变",
+      "passed": true
+    },
+    {
+      "name": "第10夜血月通关正确计数",
+      "passed": true
+    },
+    {
+      "name": "致命伤优先于换天及药品回血",
+      "passed": true
+    },
+    {
+      "name": "生命升级顺序与数值",
+      "passed": true
+    },
+    {
+      "name": "攻击及恢复升级有上限",
+      "passed": true
+    },
+    {
+      "name": "永久升级满级补给不重复",
+      "passed": true
+    },
+    {
+      "name": "升级候选满足装备条件",
+      "passed": true
+    },
+    {
+      "name": "第9到10天惊变与血月预告",
+      "passed": true
+    },
+    {
+      "name": "天亮移除残血敌人且第30天成长封顶",
+      "passed": true
+    },
+    {
+      "name": "血月额外奖励与每日升级衔接",
+      "passed": true
+    },
+    {
+      "name": "同次近战命中仅伤害一次",
+      "passed": true
+    },
+    {
+      "name": "穿透箭按路径命中两个不同敌人",
+      "passed": true
+    },
+    {
+      "name": "受伤无敌阻止同帧叠加",
+      "passed": true
+    },
+    {
+      "name": "一次格挡与后续无敌",
+      "passed": true
+    },
+    {
+      "name": "盾牌超时进入冷却",
+      "passed": true
+    },
+    {
+      "name": "切换武器不重置攻击冷却",
+      "passed": true
+    },
+    {
+      "name": "制作库存原子扣除且永久装备不重复",
+      "passed": true
+    },
+    {
+      "name": "满血药品与满饱食食物不扣库存",
+      "passed": true
+    },
+    {
+      "name": "腐肉刷新不适且食物共享冷却",
+      "passed": true
+    },
+    {
+      "name": "回血最短间隔1秒且需要脱战",
+      "passed": true
+    },
+    {
+      "name": "住宅工厂医院搜索与次数",
+      "passed": true
+    },
+    {
+      "name": "死亡与掉落只结算一次",
+      "passed": true
+    },
+    {
+      "name": "资源包满额合并不丢失保证掉落",
+      "passed": true
+    },
+    {
+      "name": "满额敌人不积压补刷与安全生成距离",
+      "passed": true
+    },
+    {
+      "name": "重新开始清空世界与状态",
+      "passed": true
+    },
+    {
+      "name": "白天全部刷怪入口拒绝且搜索无丧尸",
+      "passed": true
+    },
+    {
+      "name": "世界边界与镜头限位",
+      "passed": true
+    },
+    {
+      "name": "门口E即时免伤、转场和按住不重复",
+      "passed": true
+    },
+    {
+      "name": "屋内饥饿不适刚受伤仍每秒回血且满血截断",
+      "passed": true
+    },
+    {
+      "name": "屋内外隔离但屋外掉落继续过期",
+      "passed": true
+    },
+    {
+      "name": "箭矢离开镜头继续飞行",
+      "passed": true
+    },
+    {
+      "name": "血月入夜开启并在家正常通关清除",
+      "passed": true
+    },
+    {
+      "name": "血月死亡清除视觉状态",
+      "passed": true
+    },
+    {
+      "name": "屋外远端搜索与家门不串触发",
+      "passed": true
+    },
+    {
+      "name": "进门和致命敌人攻击同一步时屋内保护优先",
+      "passed": true
+    },
+    {
+      "name": "出门后恢复伤害且转场中不能吃药",
+      "passed": true
+    },
+    {
+      "name": "十日全计时稳定性（测试无敌，不代表平衡验收）",
+      "passed": true
+    }
+  ]
+}
